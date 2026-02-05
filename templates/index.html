@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Analysis System</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">🌱 Soil Analysis AI</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4 text-success fw-bold">Analyze Your Soil</h2>
+                        <p class="text-center text-muted mb-5">Upload an image of your soil to get detailed classification, suitable crops, and regional district information.</p>
+
+                        <form id="uploadForm" enctype="multipart/form-data">
+                            <div class="mb-4">
+                                <label for="soilImage" class="form-label fw-semibold">Upload Soil Image</label>
+                                <input class="form-control form-control-lg" type="file" id="soilImage" name="file" accept="image/*" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg rounded-pill">Analyze Soil</button>
+                            </div>
+                        </form>
+
+                        <!-- Loading Spinner -->
+                        <div id="loading" class="text-center mt-4 d-none">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2 text-muted">Analyzing soil sample...</p>
+                        </div>
+
+                        <!-- Results Section -->
+                        <div id="resultSection" class="mt-5 d-none">
+                            <hr class="my-4">
+                            <h3 class="text-center text-success mb-4 fw-bold">Analysis Results</h3>
+                            
+                            <div class="row g-4">
+                                <div class="col-md-12">
+                                    <div class="p-4 bg-white rounded-3 shadow-sm border-start border-5 border-success">
+                                        <h5 class="text-muted text-uppercase small ls-1">Detected Soil Type</h5>
+                                        <h2 id="soilType" class="fw-bold mb-0 text-dark"></h2>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="h-100 p-4 bg-white rounded-3 shadow-sm">
+                                        <h5 class="text-success fw-bold mb-3">📝 Description</h5>
+                                        <p id="soilDesc" class="text-muted"></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="h-100 p-4 bg-white rounded-3 shadow-sm">
+                                        <h5 class="text-success fw-bold mb-3">🌾 Suitable Crops</h5>
+                                        <p id="soilCrops" class="text-muted"></p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="h-100 p-4 bg-white rounded-3 shadow-sm">
+                                        <h5 class="text-success fw-bold mb-3">📍 Common Districts</h5>
+                                        <p id="soilDistricts" class="text-muted"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Section -->
+                        <div id="errorSection" class="alert alert-danger mt-4 d-none" role="alert">
+                            <strong>Error:</strong> <span id="errorMessage"></span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!--javascript js-->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
